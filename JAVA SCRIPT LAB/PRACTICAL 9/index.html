@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylish Theme Switcher</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      transition: color 0.5s;
+      letter-spacing: 1px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      outline: none;
+    }
+
+    /* Light Theme */
+    .light {
+      background: linear-gradient(135deg, #f9f9f9, #dfe9f3);
+      color: #333;
+    }
+
+    .light button {
+      background: #333;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .light button:hover {
+      background: #555;
+      transform: scale(1.05);
+    }
+
+    /* Dark Theme */
+    .dark {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+    }
+
+    .dark button {
+      background: #00c6ff;
+      color: #111;
+      box-shadow: 0 4px 15px rgba(0, 198, 255, 0.6);
+    }
+
+    .dark button:hover {
+      background: #0072ff;
+      transform: scale(1.05);
+    }
+
+    /* Toggle icon animation */
+    .icon {
+      font-size: 1.5em;
+      margin-left: 10px;
+      transition: transform 0.5s;
+    }
+
+    .rotate {
+      transform: rotate(360deg);
+    }
+
+    /* Footer */
+    footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <h2>🌗 Theme Switcher</h2>
+  <button id="toggleBtn" onclick="toggleTheme()">Toggle Theme <span class="icon">☀️</span></button>
+
+
+
+  <script>
+    const btn = document.getElementById("toggleBtn");
+    const icon = document.querySelector(".icon");
+
+    function toggleTheme() {
+      let currentTheme = document.body.classList.contains("dark") ? "dark" : "light";
+      
+      if (currentTheme === "dark") {
+        document.body.classList.replace("dark", "light");
+        localStorage.setItem("theme", "light");
+        icon.textContent = "☀️";
+      } else {
+        document.body.classList.replace("light", "dark");
+        localStorage.setItem("theme", "dark");
+        icon.textContent = "🌙";
+      }
+
+      icon.classList.add("rotate");
+      setTimeout(() => icon.classList.remove("rotate"), 500);
+    }
+
+    // Load saved theme
+    window.onload = () => {
+      let savedTheme = localStorage.getItem("theme") || "light";
+      document.body.classList.add(savedTheme);
+      icon.textContent = savedTheme === "dark" ? "🌙" : "☀️";
+    };
+  </script>
+</body>
+</html>

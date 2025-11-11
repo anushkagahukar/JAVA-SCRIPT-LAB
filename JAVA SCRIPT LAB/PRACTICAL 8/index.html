@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gym Admission Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🏋️ Gym Admission Form 🏋️</h1>
+    <form id="gymForm" onsubmit="return validateForm()">
+      
+      <label>Full Name:</label>
+      <input type="text" id="name" placeholder="Enter your name" onblur="validateName()">
+      <span id="nameError" class="error"></span>
+
+      <label>Email:</label>
+      <input type="email" id="email" placeholder="Enter your email" onblur="validateEmail()">
+      <span id="emailError" class="error"></span>
+
+      <label>Phone Number:</label>
+      <input type="text" id="phone" placeholder="Enter your phone number" onblur="validatePhone()">
+      <span id="phoneError" class="error"></span>
+
+      <label>Age:</label>
+      <input type="number" id="age" placeholder="Enter your age" onchange="validateAge()">
+      <span id="ageError" class="error"></span>
+
+      <label>Date of Birth:</label>
+      <input type="date" id="dob" onchange="validateDOB()">
+      <span id="dobError" class="error"></span>
+
+      <label>Weight (in kg):</label>
+      <input type="number" id="weight" placeholder="Enter your weight" onblur="validateWeight()">
+      <span id="weightError" class="error"></span>
+
+      <label>Address:</label>
+      <textarea id="address" placeholder="Enter your address" onblur="validateAddress()"></textarea>
+      <span id="addressError" class="error"></span>
+
+      <label>Any Medical / Health Issue:</label>
+      <textarea id="health" placeholder="Mention if any" onblur="validateHealth()"></textarea>
+      <span id="healthError" class="error"></span>
+
+      <label>Gender:</label>
+      <select id="gender" onchange="validateGender()">
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+      <span id="genderError" class="error"></span>
+
+      <label>Membership Plan:</label>
+      <select id="plan" onchange="validatePlan()">
+        <option value="">Select Plan</option>
+        <option>1 Month</option>
+        <option>3 Months</option>
+        <option>6 Months</option>
+        <option>1 Year</option>
+      </select>
+      <span id="planError" class="error"></span>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
